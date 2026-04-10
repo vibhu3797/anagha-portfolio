@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anagha Rakta — Product Marketing Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── HERO ── */
+  .hero {
+    padding-top: var(--nav-h);
+    display: flex;
+    align-items: flex-start;
+    padding-left: 5%;
+    padding-right: 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: clamp(120px, 18vw, 280px);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    padding: 48px 0 60px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-greeting {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    color: var(--charcoal);
+  }
+
+  .hero-greeting em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--mid);
+    line-height: 1.65;
+    max-width: 540px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-sub strong {
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero-avatar {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: clamp(280px, 38vw, 560px);
+    height: auto;
+    z-index: 1;
+    border-radius: var(--radius) var(--radius) 0 0;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--charcoal);
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    color: var(--light);
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 5%; }
+  .section-header { margin-bottom: 56px; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── WORK GRID ── */
+  #work { background: var(--warm-white); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .work-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+
+  .work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 48px rgba(26,25,22,0.1);
+    border-color: var(--border-strong);
+  }
+
+  .work-card-img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    background: var(--off-white);
+  }
+
+  .work-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .work-card:hover .work-card-img img {
+    transform: scale(1.04);
+  }
+
+  .work-card-body {
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+  }
+
+  .work-card-info {}
+
+  .work-card-company {
+    font-size: 11px;
+    color: var(--light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .work-card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.3;
+  }
+
+  .work-card-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mid);
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .work-card:hover .work-card-arrow {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--cream);
+    transform: rotate(45deg);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); }
+
+  .exp-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .exp-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: calc(var(--nav-h) + 20px);
+  }
+
+  .exp-tab {
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--mid);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    font-family: var(--sans);
+    text-align: left;
+  }
+
+  .exp-tab.active {
+    background: var(--warm-white);
+    border-color: var(--border);
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  .exp-tab:hover:not(.active) {
+    background: var(--off-white);
+    color: var(--dark);
+  }
+
+  .exp-tab-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .exp-tab.active .exp-tab-dot { background: var(--accent); }
+
+  /* Mobile tabs — horizontal pills */
+  .exp-tabs-mobile {
+    display: none;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .exp-tabs-mobile::-webkit-scrollbar { display: none; }
+
+  .exp-tab-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 9px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 14px;
+    background: var(--cream);
+    color: var(--mid);
+    transition: all 0.2s;
+  }
+  .exp-tab-pill.active {
+    background: var(--charcoal);
+    color: var(--cream);
+    border-color: var(--charcoal);
+  }
+
+  .exp-panel { display: none; }
+  .exp-panel.active { display: block; }
+
+  .exp-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .exp-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .exp-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+
+  .exp-role { font-size: 20px; font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+  .exp-company { font-size: 14px; color: var(--mid); }
+  .exp-duration { font-size: 13px; color: var(--light); margin-top: 3px; }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .exp-bullets li {
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .exp-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .exp-metric {
+    background: var(--off-white);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .exp-metric-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .exp-metric-label {
+    font-size: 11px;
+    color: var(--light);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--charcoal); overflow: hidden; }
+  #testimonials .section-title { color: var(--cream); }
+  #testimonials .section-label { color: rgba(255,255,255,0.35); }
+
+  .testimonials-track-wrapper {
+    overflow: hidden;
+    margin: 0 -5%;
+    padding: 0 5%;
+  }
+
+  .testimonials-track {
+    display: flex;
+    gap: 20px;
+    animation: scroll-testimonials 30s linear infinite;
+    width: max-content;
+  }
+
+  .testimonials-track:hover { animation-play-state: paused; }
+
+  @keyframes scroll-testimonials {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .t-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    width: 360px;
+    flex-shrink: 0;
+  }
+
+  .t-card-quote {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 24px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .t-card-quote::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 48px;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .t-card-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .t-card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+
+  .t-card-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .t-card-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--warm-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-accordion { display: flex; flex-direction: column; gap: 0; }
+
+  .accordion-item {
+    border-top: 1px solid var(--border);
+  }
+
+  .accordion-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-align: left;
+    transition: color 0.2s;
+  }
+
+  .accordion-trigger:hover { color: var(--accent); }
+
+  .accordion-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--mid);
+    transition: transform 0.3s, background 0.2s;
+    line-height: 1;
+  }
+
+  .accordion-item.open .accordion-icon {
+    transform: rotate(45deg);
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--cream);
+  }
+
+  .accordion-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+  }
+
+  .accordion-body-inner {
+    padding: 0 0 20px;
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.75;
+  }
+
+  .about-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .about-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--cream);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+
+  .about-link:hover {
+    border-color: var(--charcoal);
+    background: var(--off-white);
+    transform: translateX(4px);
+  }
+
+  .about-link svg { flex-shrink: 0; }
+
+  .about-img-wrap {
+    position: relative;
+  }
+
+  .about-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    display: block;
+  }
+
+  .about-img-caption {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--light);
+    text-align: center;
+  }
+
+  /* ── RESUME STRIP ── */
+  .resume-strip {
+    background: var(--accent);
+    padding: 24px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .resume-strip p {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+  }
+
+  .resume-strip strong { color: #fff; }
+
+  .btn-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 11px 24px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .btn-resume:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 800px) {
+    .exp-layout { grid-template-columns: 1fr; gap: 0; }
+    .exp-tabs { display: none; }
+    .exp-tabs-mobile { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  @media (max-width: 700px) {
+    .hero-avatar { display: none; }
+    .hero-stats { gap: 24px; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 72px 5%; }
+    .work-grid { grid-template-columns: 1fr; }
+    .exp-metrics { grid-template-columns: repeat(2, 1fr); }
+    .resume-strip { flex-direction: column; align-items: flex-start; }
+    .btn-resume { width: 100%; justify-content: center; }
+    .hero-stats { gap: 20px; margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="https://framerusercontent.com/images/oO7yQYtYlROfynRP7g3pFByyrM.png?width=200&height=200" alt="Anagha Rakta">
+    <span class="nav-logo-name">Anagha Rakta</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="mailto:anagharakta@gmail.com" class="nav-cta">Say Hi! ✦</a></li>
+  </ul>
+  <button class="mobile-nav-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#about">About</a>
+  <a href="mailto:anagharakta@gmail.com" class="mobile-cta">Say Hi! ✦</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text" aria-hidden="true">PMM</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for opportunities</div>
+    <h1 class="hero-greeting">Hi, I am<br><em>Anagha!</em></h1>
+    <p class="hero-sub">
+      Dynamic <strong>Product Marketing Specialist</strong> with <strong>over 7 years of experience</strong> driving <strong>B2B SaaS growth</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:anagharakta@gmail.com" class="btn-primary">
+        Say Hi!
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#work" class="btn-ghost">Explore My Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">7+</div>
+        <div class="hero-stat-label">Years experience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">~$3.2m</div>
+        <div class="hero-stat-label">Pipeline Influenced</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3500+</div>
+        <div class="hero-stat-label">MQLs Generated</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">GTM Launches</div>
+      </div>
+    </div>
+  </div>
+  <img
+    src="https://framerusercontent.com/images/oO7yQYtYlROfynRP7g3pFByyrM.png?width=1200&height=1200"
+    alt="Anagha Rakta"
+    class="hero-avatar"
+    loading="eager"
+  >
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header fade-in">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Explore My <em>Work</em></h2>
+  </div>
+  <div class="work-grid">
+
+    <a href="work/ebook.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/lX79m5AnMk05my9t4s8zYLZMgU.png?width=800&height=444" alt="e-Book" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Bitdefender</div>
+          <div class="work-card-title">e-Book</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/casestudy-bd.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/8yubeQUEBIt8F5sxqHpwlvPBUs0.jpeg?width=400&height=250" alt="Case Study" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Bitdefender</div>
+          <div class="work-card-title">Case Study</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/webpages.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/1fn6PZVyxcC8vZFIJWTAwoeJEs.png?width=500&height=500" alt="Web Pages" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Bitdefender</div>
+          <div class="work-card-title">Web Pages</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/whitepaper.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/xylw7poECdRsccXwXnWaMbxRTw.png?width=800&height=484" alt="White Paper" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Bitdefender</div>
+          <div class="work-card-title">White Paper</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/battlecard.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/OzNRkeRNF9x3GSeJJj7PXAeMSR4.png?width=800&height=450" alt="Battlecard" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Bitdefender</div>
+          <div class="work-card-title">Battlecard</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/productvideo.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/xrwBx9o6uwoe2Qmyq2uFrWi6xHQ.jpg?width=800&height=450" alt="Product Video" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Bitdefender</div>
+          <div class="work-card-title">Product Video</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/podcast.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/60ANv611FHNS8oqJ92OBmiYBWA.png?width=700&height=432" alt="Podcast" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Horangi</div>
+          <div class="work-card-title">Podcast</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/casestudy-horangi.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/dAwVzrS3WF2zlmB1EW3Crz4RYM.jpg?width=800&height=660" alt="Case Study" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Horangi</div>
+          <div class="work-card-title">Case Study</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/infographic.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/XTExGRKtL1PXJhrFAI3uX4lCjI.png?width=500&height=500" alt="Infographic" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Horangi</div>
+          <div class="work-card-title">Infographic</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/landingpage.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/pthphPy6SPIq7BcsSjO5blN2DyQ.jpg?width=800&height=370" alt="Landing Pages" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Guru</div>
+          <div class="work-card-title">Landing Pages</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/blog-horangi.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/RgUIQPyKoIkGvCwTAlxvtkAlo.jpg?width=600&height=462" alt="Blog" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">Horangi</div>
+          <div class="work-card-title">Blog</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="work/blog-dsaviour.html" class="work-card fade-in">
+      <div class="work-card-img">
+        <img src="https://framerusercontent.com/images/ACi6X8zAKOMLMzOw7GP5R42bGfY.png?width=800&height=512" alt="Blog DSaviour" loading="lazy">
+      </div>
+      <div class="work-card-body">
+        <div class="work-card-info">
+          <div class="work-card-company">DSaviour</div>
+          <div class="work-card-title">Blog</div>
+        </div>
+        <div class="work-card-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">My <em>Experience</em></h2>
+  </div>
+
+  <!-- Mobile pills -->
+  <div class="exp-tabs-mobile" id="expMobileTabs">
+    <button class="exp-tab-pill active" data-tab="bitdefender">Bitdefender</button>
+    <button class="exp-tab-pill" data-tab="horangi">Horangi</button>
+    <button class="exp-tab-pill" data-tab="cvent">Cvent</button>
+    <button class="exp-tab-pill" data-tab="guru">Guru</button>
+  </div>
+
+  <div class="exp-layout">
+    <div class="exp-tabs" id="expDesktopTabs">
+      <button class="exp-tab active" data-tab="bitdefender">
+        <span class="exp-tab-dot"></span>Bitdefender
+      </button>
+      <button class="exp-tab" data-tab="horangi">
+        <span class="exp-tab-dot"></span>Horangi
+      </button>
+      <button class="exp-tab" data-tab="cvent">
+        <span class="exp-tab-dot"></span>Cvent
+      </button>
+      <button class="exp-tab" data-tab="guru">
+        <span class="exp-tab-dot"></span>Guru
+      </button>
+    </div>
+
+    <div>
+      <!-- Bitdefender Panel -->
+      <div class="exp-panel active" id="panel-bitdefender">
+        <div class="exp-header">
+          <div class="exp-logo">
+            <img src="https://framerusercontent.com/images/3CVfS13wcHRBvVgND1wP57X0.png" alt="Bitdefender">
+          </div>
+          <div>
+            <div class="exp-role">Product &amp; Content Marketing Executive</div>
+            <div class="exp-company">Bitdefender</div>
+            <div class="exp-duration">2021 — 2024 · 3 years</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Product Launch: Successfully launched new products GravityZone CSPM+ and Offensive Security Services, enhancing product alignment and market positioning.</li>
+          <li>Lead Generation Campaigns: Developed and executed webinar series and long-form content campaigns, generating MQLs and driving pipeline growth by 12%.</li>
+          <li>Website Revamp: Led the website overhaul to integrate new products and value propositions, improving user experience and product visibility.</li>
+        </ul>
+        <div class="exp-metrics">
+          <div class="exp-metric">
+            <div class="exp-metric-num">6+</div>
+            <div class="exp-metric-label">Years experience</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">50+</div>
+            <div class="exp-metric-label">Led team of</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">~1000</div>
+            <div class="exp-metric-label">MQLs generated</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">2</div>
+            <div class="exp-metric-label">Awards</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horangi Panel -->
+      <div class="exp-panel" id="panel-horangi">
+        <div class="exp-header">
+          <div class="exp-logo" style="font-size:14px; font-weight:700; color: var(--accent); letter-spacing:0;">H</div>
+          <div>
+            <div class="exp-role">Product Marketing Manager</div>
+            <div class="exp-company">Horangi</div>
+            <div class="exp-duration">2019 — 2021 · 2 years</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Produced SEO-optimised content including blogs, case studies, infographics, and podcasts that boosted organic traffic and brand authority.</li>
+          <li>Collaborated with cross-functional teams to develop competitive battlecards and sales enablement materials.</li>
+          <li>Managed social media presence and content calendar, growing audience engagement significantly.</li>
+        </ul>
+        <div class="exp-metrics">
+          <div class="exp-metric">
+            <div class="exp-metric-num">~$3.2m</div>
+            <div class="exp-metric-label">Pipeline Influenced</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">3500+</div>
+            <div class="exp-metric-label">MQLs Generated</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">120+</div>
+            <div class="exp-metric-label">YOY Events</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">12</div>
+            <div class="exp-metric-label">GTM Launches</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cvent Panel -->
+      <div class="exp-panel" id="panel-cvent">
+        <div class="exp-header">
+          <div class="exp-logo" style="font-size:14px; font-weight:700; color:#0057B8; letter-spacing:0;">CV</div>
+          <div>
+            <div class="exp-role">Content Marketing Specialist</div>
+            <div class="exp-company">Cvent</div>
+            <div class="exp-duration">2018 — 2019 · 1 year</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Crafted compelling content across email, web, and events channels to support demand generation and brand awareness.</li>
+          <li>Supported large-scale event marketing campaigns reaching 120+ YOY events globally.</li>
+          <li>Partnered with product and design teams to develop consistent brand messaging across all touchpoints.</li>
+        </ul>
+        <div class="exp-metrics">
+          <div class="exp-metric">
+            <div class="exp-metric-num">120+</div>
+            <div class="exp-metric-label">YOY Events</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">3</div>
+            <div class="exp-metric-label">Product lines</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guru Panel -->
+      <div class="exp-panel" id="panel-guru">
+        <div class="exp-header">
+          <div class="exp-logo" style="font-size:14px; font-weight:700; color:#7B4FE0; letter-spacing:0;">G</div>
+          <div>
+            <div class="exp-role">Marketing Coordinator</div>
+            <div class="exp-company">Guru</div>
+            <div class="exp-duration">2017 — 2018 · 1 year</div>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Designed and launched high-converting landing pages for inbound campaigns, significantly improving lead capture rates.</li>
+          <li>Assisted in crafting GTM strategies for product releases, contributing to 12 successful launches.</li>
+          <li>Maintained and updated content across the company website to reflect new product offerings.</li>
+        </ul>
+        <div class="exp-metrics">
+          <div class="exp-metric">
+            <div class="exp-metric-num">12</div>
+            <div class="exp-metric-label">GTM Launches</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-num">5+</div>
+            <div class="exp-metric-label">Campaigns</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header fade-in">
+    <div class="section-label">Kind words</div>
+    <h2 class="section-title" style="color:var(--cream);">What People <em style="color:var(--accent);">Say</em></h2>
+  </div>
+  <div class="testimonials-track-wrapper">
+    <div class="testimonials-track" id="testimonials-track">
+      <!-- Set 1 -->
+      <div class="t-card">
+        <div class="t-card-quote">Anagha can write about anything and everything with ease. Given the right support, she can market any product to any audience. Her adaptability and expertise make her a valuable asset in any marketing strategy.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/617vaZFMJS1OdcjzN1vXSmLBBc.jpeg?width=200&height=200" alt="Hemani Sehgal" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Hemani Sehgal</div>
+            <div class="t-card-role">Senior Campaigns &amp; Programs Manager, Cellebrite<br>Senior Product Marketing Manager, Sumsub</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-quote">Anagha is a true team player who never hesitates to help others. She consistently goes above and beyond, ensuring that the team achieves its goals with her unwavering support.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/LegThrlRdDKCdc0NuWKBhToGsCY.jpeg?width=200&height=200" alt="Tulika Saini" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Tulika Saini</div>
+            <div class="t-card-role">Brand Manager, Bata</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-quote">Anagha excels as a top-notch marketer with a creative flair that sets her ideas apart. Her innovative approaches have consistently helped us drive impactful marketing campaigns.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/VKVZqa2DZWk8eAj9GpxgIvMaGag.jpeg?width=200&height=200" alt="Saim Akhtar" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Saim Akhtar</div>
+            <div class="t-card-role">Chief of Staff, MealPlanet</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-quote">Anagha's writing consistently requires very little editing — a testament to her skill and attention to detail. She is passionate about learning, and her dedication shines through in everything she does.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/y1jiDimMkZOOjY0eDRTuu5eg8.jpeg?width=200&height=200" alt="Vineeta Rana" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Vineeta Rana</div>
+            <div class="t-card-role">Communications &amp; SRHR Consultant, United Nations ESCAP</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate set for infinite scroll -->
+      <div class="t-card">
+        <div class="t-card-quote">Anagha can write about anything and everything with ease. Given the right support, she can market any product to any audience. Her adaptability and expertise make her a valuable asset in any marketing strategy.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/617vaZFMJS1OdcjzN1vXSmLBBc.jpeg?width=200&height=200" alt="Hemani Sehgal" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Hemani Sehgal</div>
+            <div class="t-card-role">Senior Campaigns &amp; Programs Manager, Cellebrite</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-quote">Anagha is a true team player who never hesitates to help others. She consistently goes above and beyond, ensuring that the team achieves its goals with her unwavering support.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/LegThrlRdDKCdc0NuWKBhToGsCY.jpeg?width=200&height=200" alt="Tulika Saini" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Tulika Saini</div>
+            <div class="t-card-role">Brand Manager, Bata</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-quote">Anagha excels as a top-notch marketer with a creative flair that sets her ideas apart. Her innovative approaches have consistently helped us drive impactful marketing campaigns.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/VKVZqa2DZWk8eAj9GpxgIvMaGag.jpeg?width=200&height=200" alt="Saim Akhtar" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Saim Akhtar</div>
+            <div class="t-card-role">Chief of Staff, MealPlanet</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-card-quote">Anagha's writing consistently requires very little editing — a testament to her skill and attention to detail. She is passionate about learning, and her dedication shines through in everything she does.</div>
+        <div class="t-card-person">
+          <img src="https://framerusercontent.com/images/y1jiDimMkZOOjY0eDRTuu5eg8.jpeg?width=200&height=200" alt="Vineeta Rana" class="t-card-avatar">
+          <div>
+            <div class="t-card-name">Vineeta Rana</div>
+            <div class="t-card-role">Communications &amp; SRHR Consultant, United Nations ESCAP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME STRIP -->
+<div class="resume-strip fade-in">
+  <p><strong>Ready to drive growth for your team?</strong> Download my resume to learn more about my background.</p>
+  <a href="https://framerusercontent.com/assets/5hKedVImiHc1UPBx5Gur3i7QSig.pdf" target="_blank" class="btn-resume">
+    Download Resume
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+  </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-in">
+      <div class="section-label">Get to know me</div>
+      <h2 class="section-title" style="margin-bottom: 40px;">About <em>Me</em></h2>
+
+      <div class="about-accordion">
+        <div class="accordion-item open">
+          <button class="accordion-trigger">
+            Education
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body" style="max-height: 200px;">
+            <div class="accordion-body-inner">
+              <p><strong>B.A. (Hons) English</strong><br>Miranda House, Delhi University, 2018</p>
+              <br>
+              <p><strong>Class XII, CBSE</strong><br>Delhi Public School, Indirapuram, 2016 – 2018</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            Interests
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              Travel, Music, Food, and Art!
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            Location
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              Currently reside in Bangalore, from where I work remotely.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-links">
+        <a href="https://www.linkedin.com/in/anagharakta" target="_blank" class="about-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto; opacity:0.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://www.behance.net/anagharakta" target="_blank" class="about-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.2.836 1.9 2.109 1.9.55 0 1.149-.2 1.572-.823h3.082zm-7.8-2.937h3.953c-.072-1.2-.627-1.88-1.894-1.88-1.28 0-1.85.72-2.059 1.88zm-3.673-3.108c0 .928-.593 1.484-1.54 1.484H9.58v-2.952h1.133c.947 0 1.54.468 1.54 1.468zm.08 4.297c0 1.032-.611 1.655-1.808 1.655H9.58v-3.3h1.145c1.197 0 1.808.535 1.808 1.645zM5.907 10.992H3v9.002h2.907V10.992zM4.454 9.908a1.718 1.718 0 110-3.436 1.718 1.718 0 010 3.436z"/></svg>
+          Behance
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto; opacity:0.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="mailto:anagharakta@gmail.com" class="about-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          anagharakta@gmail.com
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto; opacity:0.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="about-img-wrap fade-in">
+      <img
+        src="https://framerusercontent.com/images/oO7yQYtYlROfynRP7g3pFByyrM.png?width=800&height=800"
+        alt="Anagha Rakta"
+        class="about-img"
+      >
+      <div class="about-img-caption">Anagha Rakta · Product Marketing Specialist</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Anagha Rakta</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/anagharakta" target="_blank">LinkedIn</a>
+    <a href="https://www.behance.net/anagharakta" target="_blank">Behance</a>
+    <a href="mailto:anagharakta@gmail.com">anagharakta@gmail.com</a>
+  </div>
+  <div class="footer-copy">© 2024 Anagha Rakta · All rights reserved</div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Experience tabs — synced across desktop + mobile
+  function activateTab(tabId) {
+    document.querySelectorAll('.exp-tab, .exp-tab-pill').forEach(function(t) {
+      t.classList.toggle('active', t.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.exp-panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'panel-' + tabId);
+    });
+  }
+
+  document.querySelectorAll('.exp-tab, .exp-tab-pill').forEach(function(tab) {
+    tab.addEventListener('click', function() { activateTab(this.dataset.tab); });
+  });
+
+  // Accordion
+  document.querySelectorAll('.accordion-trigger').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = btn.closest('.accordion-item');
+      var body = item.querySelector('.accordion-body');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(function(i) {
+        i.classList.remove('open');
+        i.querySelector('.accordion-body').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
