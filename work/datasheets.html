@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datasheets — Horangi · Anagha Rakta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .work-page { padding-top: var(--nav-h); min-height: 100vh; }
+  .work-hero {
+    padding: 64px 5% 56px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 14px;
+    margin-bottom: 32px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--charcoal); }
+  .work-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .work-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+    margin-bottom: 20px;
+  }
+  .work-title em { font-style: italic; color: var(--accent); }
+
+  /* Tab menu */
+  .ds-tabs-wrap {
+    border-bottom: 1px solid var(--border);
+    background: var(--warm-white);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ds-tabs-wrap::-webkit-scrollbar { display: none; }
+  .ds-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 5%;
+    min-width: max-content;
+  }
+  .ds-tab {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mid);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: var(--sans);
+  }
+  .ds-tab:hover { color: var(--charcoal); }
+  .ds-tab.active {
+    color: var(--charcoal);
+    border-bottom-color: var(--charcoal);
+  }
+
+  /* PDF viewer */
+  .ds-viewer {
+    width: 100%;
+    height: min(720px, 80vh);
+    border: none;
+    display: block;
+    background: var(--off-white);
+  }
+
+  @media (max-width: 600px) {
+    .work-hero { padding: 48px 5% 40px; }
+    .ds-tab { padding: 14px 16px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">
+    <img src="https://framerusercontent.com/images/oO7yQYtYlROfynRP7g3pFByyrM.png?width=200&height=200" alt="Anagha Rakta">
+    <span class="nav-logo-name">Anagha Rakta</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html#work">Work</a></li>
+    <li><a href="../index.html#experience">Experience</a></li>
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="mailto:anagharakta@gmail.com" class="nav-cta">Say Hi! ✦</a></li>
+  </ul>
+  <button class="mobile-nav-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#experience">Experience</a>
+  <a href="../index.html#about">About</a>
+  <a href="mailto:anagharakta@gmail.com" class="mobile-cta">Say Hi! ✦</a>
+</div>
+
+<div class="work-page">
+  <div class="work-hero fade-in">
+    <a href="../index.html#work" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Portfolio
+    </a>
+    <div class="work-eyebrow">Horangi</div>
+    <h1 class="work-title"><em>Datasheets</em></h1>
+  </div>
+
+  <div class="ds-tabs-wrap">
+    <div class="ds-tabs" role="tablist">
+      <button class="ds-tab active" role="tab" data-pdf="ds-compliance.pdf">Compliance Support</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-csr.pdf">CSR</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-advisory-retainer.pdf">Advisory Retainer</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-ttx.pdf">TTX</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-csa.pdf">CSA</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-pentest.pdf">Penetration Testing</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-phishing.pdf">Phishing</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-purple-teaming.pdf">Purple Teaming</button>
+      <button class="ds-tab" role="tab" data-pdf="ds-red-teaming.pdf">Red Teaming</button>
+    </div>
+  </div>
+
+  <iframe id="dsViewer" class="ds-viewer" src="ds-compliance.pdf" title="Datasheet viewer"></iframe>
+</div>
+
+<footer>
+  <div class="footer-left">Anagha Rakta</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/anagharakta" target="_blank">LinkedIn</a>
+    <a href="https://www.behance.net/anagharakta" target="_blank">Behance</a>
+    <a href="mailto:anagharakta@gmail.com">anagharakta@gmail.com</a>
+  </div>
+  <div class="footer-copy">© 2024 Anagha Rakta · All rights reserved</div>
+</footer>
+
+<script src="../main.js"></script>
+<script>
+  const tabs = document.querySelectorAll('.ds-tab');
+  const viewer = document.getElementById('dsViewer');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      viewer.src = tab.dataset.pdf;
+    });
+  });
+</script>
+</body>
+</html>
