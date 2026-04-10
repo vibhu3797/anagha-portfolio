@@ -43,61 +43,28 @@
     margin-bottom: 20px;
   }
   .work-title em { font-style: italic; color: var(--accent); }
-  .work-desc {
-    font-size: 18px;
-    color: var(--mid);
-    max-width: 640px;
-    line-height: 1.7;
-    font-weight: 300;
-  }
-  .work-cover {
+  .pdf-canvas-wrap {
     width: 100%;
-    max-height: 560px;
-    object-fit: cover;
-    display: block;
     background: var(--off-white);
+    padding: 20px 5%;
+    box-sizing: border-box;
   }
-  .pdf-viewer {
+  .pdf-canvas-wrap canvas {
+    display: block;
     width: 100%;
-    height: min(600px, 80vh);
-    border: none;
-    display: block;
-    background: var(--off-white);
-  }
-  .work-body {
-    padding: 72px 5%;
-    max-width: 860px;
-  }
-  .work-body h2 {
-    font-family: var(--serif);
-    font-size: clamp(26px, 3vw, 38px);
-    letter-spacing: -0.02em;
-    color: var(--charcoal);
-    margin-bottom: 20px;
-    margin-top: 48px;
-  }
-  .work-body h2:first-child { margin-top: 0; }
-  .work-body p {
-    font-size: 16px;
-    color: var(--dark);
-    line-height: 1.8;
-    margin-bottom: 20px;
-  }
-  .work-tag {
-    display: inline-flex;
-    background: var(--accent-light);
-    color: var(--accent);
-    padding: 4px 12px;
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 500;
-    margin-right: 8px;
+    height: auto;
     margin-bottom: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
-  .work-tags { margin-bottom: 40px; }
+  .pdf-loading {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--mid);
+    font-size: 14px;
+  }
   @media (max-width: 600px) {
     .work-hero { padding: 48px 5% 40px; }
-    .work-body { padding: 48px 5%; }
+    .pdf-canvas-wrap { padding: 12px 4%; }
   }
 </style>
 </head>
@@ -136,7 +103,9 @@
     <h1 class="work-title"><em>White Paper</em></h1>
   </div>
 
-  <iframe src="whitepaper-bd.pdf" class="pdf-viewer" title="The Ultimate Guide to CSPM+ — Bitdefender Whitepaper"></iframe>
+  <div id="pdfWrap" class="pdf-canvas-wrap">
+    <div class="pdf-loading">Loading PDF…</div>
+  </div>
 </div>
 
 <footer>
@@ -150,5 +119,34 @@
 </footer>
 
 <script src="../main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  async function renderPDF(url, container) {
+    container.innerHTML = '<div class="pdf-loading">Loading PDF…</div>';
+    const pdf = await pdfjsLib.getDocument(url).promise;
+    container.innerHTML = '';
+    const dpr = window.devicePixelRatio || 1;
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const containerWidth = container.clientWidth - (container.clientWidth * 0.08);
+      const base = page.getViewport({ scale: 1 });
+      const scale = containerWidth / base.width;
+      const vp = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(vp.width * dpr);
+      canvas.height = Math.floor(vp.height * dpr);
+      canvas.style.width = vp.width + 'px';
+      canvas.style.height = vp.height + 'px';
+      container.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    }
+  }
+
+  renderPDF('whitepaper-bd.pdf', document.getElementById('pdfWrap'));
+</script>
 </body>
 </html>
