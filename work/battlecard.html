@@ -58,6 +58,19 @@
     margin-bottom: 8px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
+  .pdf-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .pdf-loading {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--mid);
+    font-size: 14px;
+  }
 
   @media (max-width: 600px) {
     .work-hero { padding: 48px 5% 40px; }
@@ -100,11 +113,8 @@
     <h1 class="work-title"><em>Battlecard</em></h1>
   </div>
 
-  <div class="pdf-canvas-wrap">
-    <img src="battlecard-assets/bc1.jpg" alt="Battlecard page 1" loading="lazy">
-    <img src="battlecard-assets/bc2.jpg" alt="Battlecard page 2" loading="lazy">
-    <img src="battlecard-assets/bc3.jpg" alt="Battlecard page 3" loading="lazy">
-    <img src="battlecard-assets/bc4.jpg" alt="Battlecard page 4" loading="lazy">
+  <div id="pdfWrap" class="pdf-canvas-wrap">
+    <div class="pdf-loading">Loading PDF…</div>
   </div>
 </div>
 
@@ -119,5 +129,34 @@
 </footer>
 
 <script src="../main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  async function renderPDF(url, container) {
+    container.innerHTML = '<div class="pdf-loading">Loading PDF…</div>';
+    const pdf = await pdfjsLib.getDocument(url).promise;
+    container.innerHTML = '';
+    const dpr = window.devicePixelRatio || 1;
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const containerWidth = container.clientWidth - (container.clientWidth * 0.08);
+      const base = page.getViewport({ scale: 1 });
+      const scale = containerWidth / base.width;
+      const vp = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(vp.width * dpr);
+      canvas.height = Math.floor(vp.height * dpr);
+      canvas.style.width = vp.width + 'px';
+      canvas.style.height = vp.height + 'px';
+      container.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    }
+  }
+
+  renderPDF('battlecard-warden.pdf', document.getElementById('pdfWrap'));
+</script>
 </body>
 </html>
