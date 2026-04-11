@@ -88,9 +88,25 @@
     margin-bottom: 8px;
   }
   .work-tags { margin-bottom: 40px; }
+
+  .pdf-canvas-wrap {
+    width: 100%;
+    background: var(--off-white);
+    padding: 20px 5%;
+    box-sizing: border-box;
+  }
+  .pdf-canvas-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
   @media (max-width: 600px) {
     .work-hero { padding: 48px 5% 40px; }
     .work-body { padding: 48px 5%; }
+    .pdf-canvas-wrap { padding: 12px 4%; }
   }
 </style>
 </head>
@@ -129,7 +145,9 @@
     <h1 class="work-title"><em>Infographic</em></h1>
   </div>
 
-  <img src="https://framerusercontent.com/images/XTExGRKtL1PXJhrFAI3uX4lCjI.png?width=1200" alt="Infographic" class="work-cover" loading="lazy">
+  <div class="pdf-canvas-wrap">
+    <img src="infographic-assets/ig1.png" alt="Infographic" loading="lazy">
+  </div>
 </div>
 
 <footer>

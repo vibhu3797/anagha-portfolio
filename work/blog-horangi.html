@@ -88,9 +88,78 @@
     margin-bottom: 8px;
   }
   .work-tags { margin-bottom: 40px; }
+
+  /* Blog article */
+  .blog-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 5% 80px;
+  }
+  .blog-cover {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 48px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  .blog-meta {
+    font-size: 13px;
+    color: var(--light);
+    margin-bottom: 32px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .blog-wrap h2 {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.5vw, 30px);
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    margin: 40px 0 16px;
+    line-height: 1.25;
+  }
+  .blog-wrap h2:first-of-type { margin-top: 0; }
+  .blog-wrap p {
+    font-size: 16px;
+    color: var(--dark);
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+  .blog-wrap blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 32px 0;
+    padding: 4px 0 4px 24px;
+    font-size: 17px;
+    color: var(--mid);
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .blog-wrap ol, .blog-wrap ul {
+    padding-left: 24px;
+    margin-bottom: 20px;
+  }
+  .blog-wrap li {
+    font-size: 16px;
+    color: var(--dark);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .blog-wrap li strong { color: var(--charcoal); }
+  .blog-section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 48px;
+    display: block;
+  }
+
   @media (max-width: 600px) {
     .work-hero { padding: 48px 5% 40px; }
     .work-body { padding: 48px 5%; }
+    .blog-wrap { padding: 40px 5% 60px; }
   }
 </style>
 </head>
@@ -129,7 +198,82 @@
     <h1 class="work-title"><em>Blog</em></h1>
   </div>
 
-  <img src="https://framerusercontent.com/images/RgUIQPyKoIkGvCwTAlxvtkAlo.jpg?width=1200" alt="Blog" class="work-cover" loading="lazy">
+  <div class="blog-wrap">
+    <img src="blog-assets/blog1.jpg" alt="What We Learned from the Biggest Data Breaches of 2022" class="blog-cover" loading="lazy">
+    <p class="blog-meta">Horangi Cyber Security &nbsp;·&nbsp; Cybersecurity</p>
+
+    <h2>What We Learned from the Biggest Data Breaches of 2022</h2>
+
+    <p>Uber, Samsung, Twitter, Microsoft and more are among some of the biggest names affected in data breaches from last year. It goes to show that small or big, all organizations who use cyberinfrastructure can be at risk of a major security breach. Here are the key takeaways from the 10 biggest data breaches of 2022.</p>
+
+    <p>Gartner predicts that by 2024, organizations that adopt a cybersecurity network architecture will be able to reduce the financial costs of security incidents by an average of 90%. In 2022, we saw data breaches, financial loss, and new vulnerabilities in complex multi-cloud environments. Remote work and digital business processes in the cloud are the top contributors to these new risks, along with technology gaps and skills shortages.</p>
+
+    <p>Here is what we learned from the biggest real-life data breaches of 2022* and what to look out for in 2023.</p>
+
+    <span class="blog-section-label">10 Biggest Data Breaches in 2022</span>
+
+    <h2>Red Cross</h2>
+    <p>In early 2022, a sophisticated cyberattack was detected against computer servers hosting information held by the International Committee of the Red Cross (ICRC). The breach compromised personal data and confidential information of over 515,000 people, including those separated from their families due to conflict, migration and disaster, missing persons and their families, and people in detention, and hampered the ability of the organization to help those in need.</p>
+
+    <h2>Crypto.com</h2>
+    <p>In January 2022, actor Matt Damon-backed cryptocurrency exchange, Crypto.com was hacked, leading to unauthorized withdrawals of bitcoin and Ether worth a whopping $35 million. To investigate the situation, the organization had to put all its users' accounts on hold for 14 hours. They found out that transactions were being approved without the second-factor of authentication.</p>
+
+    <h2>Samsung</h2>
+    <p>Samsung had two breaches in 2022: one in March and another in July. In March, hacking group Lapsus$ claimed responsibility for the breach, after they accessed its internal systems and stole source code relating to its Galaxy smartphones. In July, an unauthorized third-party breached and gained access to the company's US-based systems and it wasn't until August that Samsung took notice of the users' personal information being affected.</p>
+
+    <h2>Twitter</h2>
+    <p>At the end of 2022, a report found out that hackers were selling data stolen from 400 million Twitter users, and a widely circulated trove of email addresses linked to 200 million users is likely a refined version of this data. In a period from June 2021 to January 2022, there was a bug in a Twitter API that allowed attackers to submit contact information like email addresses and receive the associated Twitter account. The social media platform is also under investigation by the US Federal Trade Commission (FTC) over whether the company violated a "consent decree" that obligated Twitter to improve its user privacy and data protection measures.</p>
+
+    <h2>Uber</h2>
+    <p>In another Lapsus$ attack, an Uber EXT account was compromised to access the company's internal systems in September of last year. This happened after an employee's personal device was infected with malware and their login credentials posted to the dark web. Former CSO of Uber, Joe Sullivan was convicted on obstruction of proceedings of FTC and felony in connection with attempting to cover up the data breach.</p>
+
+    <h2>Costa Rica Government</h2>
+    <p>Risk of data breach is not just restricted to big corporations - hackers often target governments and countries to instigate border tensions or demand exorbitant ransoms. Costa Rica had to declare a state of emergency in April, after weeks of major ransomware attacks. The Russian-based Conti gang has claimed they launched the attack and asked the people of Costa Rica to pressure the government to pay $20 million in ransom. "We are determined to overthrow the government by means of a cyberattack, we have already shown you all the strength and power," they wrote.</p>
+
+    <h2>Okta</h2>
+    <p>A total of three attacks in 2022, Okta suffered significant damages from its data breaches. In January 2022, Lapsus$ hacked the organization, gaining access to 2.5% of the 15,000 Okta customers. Then in August 2022, a third-party individual notified the company that they possessed a copy of Auth0 code repositories from 2020. Finally, in December 2022, Okta confirmed that threat actors were able to steal the company's source code after compromising its Workforce Identity Cloud repositories on GitHub.</p>
+
+    <h2>Microsoft</h2>
+    <p>In a statement in October, Microsoft confirmed that the "misconfiguration resulted in the potential for unauthenticated access to some business transaction data corresponding to interactions between Microsoft and prospective customers, such as the planning or potential implementation and provisioning of Microsoft services." The exposed information included names, email addresses, email content, company name, and phone numbers, as well as files linked to business between affected customers and the company or authorized partners.</p>
+
+    <h2>Dropbox</h2>
+    <p>In November 2022, a threat actor gained access to a GitHub account belonging to a Dropbox developer who had fallen for a sophisticated phishing attempt that compromised the developer and provided the attacker with access to approximately 130 internal code repositories.</p>
+
+    <h2>Marriott International</h2>
+    <p>The hotel group suffered two attacks in 2022. In June, an anonymous hacking group used social engineering to trick one associate at a single Marriott hotel into providing access to the associate's computer. In another attack in July, hackers stole over 20 gigabytes of sensitive data, including guests' credit card information.</p>
+
+    <p><em>*As reported from publicly available resources, linked in the sections above.</em></p>
+
+    <span class="blog-section-label">Top threats to your cloud in 2023</span>
+
+    <p>Gartner predicts that by 2025, 30% of critical infrastructure organizations will experience a security breach that will result in the halting of an operations- or mission-critical cyber-physical system. It is vital to secure your data on the cloud and be aware of bad actors that could potentially harm your company's sensitive data, customers, finances, and even reputation. Here are some threats to watch out for in 2023:</p>
+
+    <h2>IoT and Smart Devices</h2>
+    <p>With a hybrid workforce and increasing dependency on digital business, employees are using their own IoT devices to access data and applications on an organization's cloud, which may not be properly secured and may contain malware that the user is unaware of. According to Gartner, misuse of credentials is now a primary method that attackers use to access systems and achieve their goals.</p>
+
+    <h2>Social Engineering</h2>
+    <p>Social engineering is a technique used to exploit human complacency to gain access to private information, access, or other forms of valuable assets. Within the narrower context of cybercrime, these 'human-hacking' techniques focus on luring unsuspecting users into sharing secrets, spreading malware, or giving access to restricted systems. Phishing, baiting, favors are all examples of social engineering attacks, and organizations should establish strong networking practices and ensure attackers cannot retrieve information about you from levering a vulnerability in the technologies you use.</p>
+
+    <h2>Supply Chain Attacks</h2>
+    <p>In a podcast with Horangi, Steven Sim, one of Singapore's most renowned and decorated CISOs, said, "We have seen supply chain attacks that went sour because the vendor itself hasn't disclosed Zero Day vulnerabilities. They disclose it only when the patch is up and by then it's too late, so a number of telcos were actually breached a couple of years back because of that supply chain attack. So the need for the vendors to report vulnerabilities as they are identified and being able to share compensating controls is very important for the consumer and enterprise to be able to make that well-informed decision on what to do with it."</p>
+
+    <h2>API Threats</h2>
+    <p>Gartner has been warning about API server attacks and we already saw a lot of examples just last year. The number of APIs has grown and there is an increasing usage of applications that rely on computational communications. APIs play a critical role in enabling data exchange, but they can also provide hackers with a potential gateway to user data theft. Recently, well-known organizations like Twitter, Experian, Peloton, and the FBI suffered API-related breaches.</p>
+
+    <span class="blog-section-label">What to look out for?</span>
+
+    <h2>Zero Trust</h2>
+    <p>Zero Trust is becoming more and more important for organizations everyday. A strategic approach to cybersecurity that secures the foundation of an organization's cloud security, Zero Trust removes the possibility of any implicit trust by constantly validating every stage of a user's digital interaction. Gartner predicts zero trust network access (ZTNA) will be the fastest-growing network security market segment worldwide. It's forecast to achieve a 27.5% compound annual growth rate (CAGR) between 2021 and 2026, jumping from $633 million to $2.1 billion worldwide. Read more about zero trust and PoLP <a href="https://www.horangi.com/blog/cii-supply-chain-risk-and-zero-trust" target="_blank">here</a>.</p>
+
+    <h2>IAM &amp; PAM</h2>
+    <p>Identity and access management (IAM) and Privileged Access Management (PAM) is about defining and managing the roles and access privileges of individual network identities like users and devices in your multi-cloud infrastructure. As more organizations are adopting a multi-cloud strategy, each Cloud Solution Provider (CSP) has its own particular way of managing access and entitlements to resources which puts your organization at an increased risk that attackers will find and exploit these misconfigurations, as shown by recent data breaches. Check out Warden's IAM feature <a href="https://www.horangi.com/products/warden/key-features-warden-iam" target="_blank">here</a>.</p>
+
+    <h2>CISO Security Budget</h2>
+    <p>According to Forbes, companies are looking for ways to cut costs in the wake of a recession and the cybersecurity budget is often the one that suffers a cut. Hackers will, however, use this period to take advantage of the weakened defenses, possibly making 2023 one of the worst years for cybersecurity. Horangi Warden's pricing is built for businesses of all sizes and there's a plan for everyone on the one-click cloud security platform that can transform your cloud security posture management (CSPM) journey. Know more about the pricing <a href="https://www.horangi.com/products/warden/warden-pricing" target="_blank">here</a>.</p>
+
+    <h2>Cybersecurity Risk Assessment</h2>
+    <p>A security risk assessment can help your organization identify, assess, and implement key security controls in applications by focusing on preventing application security defects and vulnerabilities. Start a focused cybersecurity strategy by engaging Horangi to do a comprehensive and objective evaluation of your organization's current security posture across core business processes, endpoints, digital and physical footprint, threats, and all other plausible risks - from an attacker's perspective. Learn about Horangi Cybersecurity Assessment (CSA) <a href="https://www.horangi.com/services/strategic/cyber-security-assessment" target="_blank">here</a>.</p>
+  </div>
 </div>
 
 <footer>

@@ -364,9 +364,13 @@
     overflow: hidden;
   }
 
-  .exp-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .exp-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #fff; }
 
   .exp-role { font-size: 20px; font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+  .exp-role-divider { border: none; border-top: 1px solid var(--border); margin: 24px 0 20px; }
+  .exp-sub-header { margin-bottom: 14px; }
+  .exp-sub-header .exp-role { font-size: 17px; }
+  .exp-sub-header .exp-duration { font-size: 13px; color: var(--light); margin-top: 3px; }
   .exp-company { font-size: 14px; color: var(--mid); }
   .exp-duration { font-size: 13px; color: var(--light); margin-top: 3px; }
 
@@ -384,6 +388,17 @@
     font-size: 15px;
     color: var(--dark);
     line-height: 1.6;
+  }
+
+  .exp-label {
+    min-width: 210px;
+    flex-shrink: 0;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  @media (max-width: 600px) {
+    .exp-label { min-width: 0; flex-shrink: 1; }
   }
 
   .exp-bullets li::before {
@@ -785,7 +800,7 @@
 
     <a href="work/casestudy-bd.html" class="work-card fade-in">
       <div class="work-card-img">
-        <img src="https://framerusercontent.com/images/8yubeQUEBIt8F5sxqHpwlvPBUs0.jpeg?width=400&height=250" alt="Case Study" loading="lazy">
+        <img src="assets/kabam-robotics-logo.jpg" alt="Case Study" loading="lazy">
       </div>
       <div class="work-card-body">
         <div class="work-card-info">
@@ -954,7 +969,7 @@
       </div>
       <div class="work-card-body">
         <div class="work-card-info">
-          <div class="work-card-company">Horangi</div>
+          <div class="work-card-company">BITDEFENDER</div>
           <div class="work-card-title">Datasheets</div>
         </div>
         <div class="work-card-arrow">
@@ -975,7 +990,7 @@
 
   <!-- Mobile pills -->
   <div class="exp-tabs-mobile" id="expMobileTabs">
-    <button class="exp-tab-pill active" data-tab="bitdefender">Bitdefender</button>
+    <button class="exp-tab-pill active" data-tab="bitdefender">Bitdefender APAC</button>
     <button class="exp-tab-pill" data-tab="horangi">Horangi</button>
     <button class="exp-tab-pill" data-tab="cvent">Cvent</button>
     <button class="exp-tab-pill" data-tab="guru">Guru</button>
@@ -984,7 +999,7 @@
   <div class="exp-layout">
     <div class="exp-tabs" id="expDesktopTabs">
       <button class="exp-tab active" data-tab="bitdefender">
-        <span class="exp-tab-dot"></span>Bitdefender
+        <span class="exp-tab-dot"></span>Bitdefender APAC
       </button>
       <button class="exp-tab" data-tab="horangi">
         <span class="exp-tab-dot"></span>Horangi
@@ -1005,66 +1020,78 @@
             <img src="https://framerusercontent.com/images/3CVfS13wcHRBvVgND1wP57X0.png" alt="Bitdefender">
           </div>
           <div>
-            <div class="exp-role">Product &amp; Content Marketing Executive</div>
-            <div class="exp-company">Bitdefender</div>
-            <div class="exp-duration">2021 — 2024 · 3 years</div>
+            <div class="exp-role">Product &amp; Content Marketing Lead, APAC</div>
+            <div class="exp-company">Bitdefender APAC</div>
+            <div class="exp-duration">Sep 2023 – Present</div>
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Product Launch: Successfully launched new products GravityZone CSPM+ and Offensive Security Services, enhancing product alignment and market positioning.</li>
-          <li>Lead Generation Campaigns: Developed and executed webinar series and long-form content campaigns, generating MQLs and driving pipeline growth by 12%.</li>
-          <li>Website Revamp: Led the website overhaul to integrate new products and value propositions, improving user experience and product visibility.</li>
+          <li><span class="exp-label">GTM &amp; Pipeline:</span><span>Led product marketing and GTM strategy across APAC, influencing $3.9M in pipeline and achieving ~20% MQL to SQL conversion for website leads.</span></li>
+          <li><span class="exp-label">Campaigns:</span><span>Drove 12% YoY pipeline growth through integrated campaigns including webinars, white papers, and reports.</span></li>
+          <li><span class="exp-label">Product Launches:</span><span>Launched 12+ products and services (CSPM+, MDR/XDR, PHASR, Compliance Manager, Advisory &amp; Offensive Services, and more) and expanded into ANZ, contributing to ~10% of APAC revenue (2025).</span></li>
+          <li><span class="exp-label">Events:</span><span>Delivered content and strategy for 150+ field and channel events, including hosting a partner summit in Malaysia.</span></li>
+          <li><span class="exp-label">Website Revamp:</span><span>Led website overhaul, improving product visibility and user experience across APAC.</span></li>
         </ul>
       </div>
 
       <!-- Horangi Panel -->
       <div class="exp-panel" id="panel-horangi">
         <div class="exp-header">
-          <div class="exp-logo" style="font-size:14px; font-weight:700; color: var(--accent); letter-spacing:0;">H</div>
+          <div class="exp-logo"><img src="assets/horangi-logo.png" alt="Horangi"></div>
           <div>
-            <div class="exp-role">Product Marketing Manager</div>
-            <div class="exp-company">Horangi</div>
-            <div class="exp-duration">2019 — 2021 · 2 years</div>
+            <div class="exp-role">Product Marketing Executive</div>
+            <div class="exp-company">Horangi Cyber Security (now Bitdefender APAC)</div>
+            <div class="exp-duration">Aug 2022 – Aug 2023</div>
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Produced SEO-optimised content including blogs, case studies, infographics, and podcasts that boosted organic traffic and brand authority.</li>
-          <li>Collaborated with cross-functional teams to develop competitive battlecards and sales enablement materials.</li>
-          <li>Managed social media presence and content calendar, growing audience engagement significantly.</li>
+          <li><span class="exp-label">Go-to-Market Strategy:</span><span>Drove product marketing for Warden (CSPM), contributing to an 18% increase in MQLs within 6 months post-launch.</span></li>
+          <li><span class="exp-label">SEO Leadership:</span><span>Led SEO strategy, improving keyword rankings by 36% YoY and increasing website traffic by 23% YoY.</span></li>
+          <li><span class="exp-label">Competitive Intelligence:</span><span>Conducted competitive benchmarking across SEA markets using G2 and Gartner insights to refine positioning.</span></li>
+          <li><span class="exp-label">Content &amp; Brand:</span><span>Produced high-impact content (white papers, decks, blogs) and supported brand initiatives including webinars and podcasts to strengthen regional thought leadership.</span></li>
         </ul>
       </div>
 
       <!-- Cvent Panel -->
       <div class="exp-panel" id="panel-cvent">
         <div class="exp-header">
-          <div class="exp-logo" style="font-size:14px; font-weight:700; color:#0057B8; letter-spacing:0;">CV</div>
+          <div class="exp-logo"><img src="assets/cvent-logo.png" alt="Cvent"></div>
           <div>
-            <div class="exp-role">Content Marketing Specialist</div>
+            <div class="exp-role">Assistant Team Lead, Corporate Communications</div>
             <div class="exp-company">Cvent</div>
-            <div class="exp-duration">2018 — 2019 · 1 year</div>
+            <div class="exp-duration">Mar 2021 – Jun 2022</div>
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Crafted compelling content across email, web, and events channels to support demand generation and brand awareness.</li>
-          <li>Supported large-scale event marketing campaigns reaching 120+ YOY events globally.</li>
-          <li>Partnered with product and design teams to develop consistent brand messaging across all touchpoints.</li>
+          <li><span class="exp-label">Brand Strategy:</span><span>Led brand communications strategy, driving a ~15% increase in media coverage and ~20% growth in social media engagement.</span></li>
+          <li><span class="exp-label">Team Leadership:</span><span>Managed and mentored a cross-functional team of interns and consultants.</span></li>
+          <li><span class="exp-label">Campaigns:</span><span>Executed integrated PR and digital campaigns to strengthen brand positioning in the global events tech space.</span></li>
+        </ul>
+        <div class="exp-role-divider"></div>
+        <div class="exp-sub-header">
+          <div class="exp-role">Senior Associate, Corporate Communications</div>
+          <div class="exp-duration">Sep 2019 – Feb 2021</div>
+        </div>
+        <ul class="exp-bullets">
+          <li><span class="exp-label">Award Submissions:</span><span>Developed award submissions that secured multiple wins, including recognition as #2 Top Software Company.</span></li>
+          <li><span class="exp-label">Content Creation:</span><span>Produced multi-channel content (press releases, blogs, social media) and created 10+ promotional videos to increase digital engagement.</span></li>
+          <li><span class="exp-label">Brand Voice:</span><span>Played a key role in refining brand voice and improving communication consistency across platforms.</span></li>
         </ul>
       </div>
 
       <!-- Guru Panel -->
       <div class="exp-panel" id="panel-guru">
         <div class="exp-header">
-          <div class="exp-logo" style="font-size:14px; font-weight:700; color:#7B4FE0; letter-spacing:0;">G</div>
+          <div class="exp-logo"><img src="assets/guru-logo.webp" alt="Guru"></div>
           <div>
-            <div class="exp-role">Marketing Coordinator</div>
-            <div class="exp-company">Guru</div>
-            <div class="exp-duration">2017 — 2018 · 1 year</div>
+            <div class="exp-role">Junior Content Writer</div>
+            <div class="exp-company">Guru.com</div>
+            <div class="exp-duration">Jun 2018 – Sep 2019</div>
           </div>
         </div>
         <ul class="exp-bullets">
-          <li>Designed and launched high-converting landing pages for inbound campaigns, significantly improving lead capture rates.</li>
-          <li>Assisted in crafting GTM strategies for product releases, contributing to 12 successful launches.</li>
-          <li>Maintained and updated content across the company website to reflect new product offerings.</li>
+          <li><span class="exp-label">Content Strategy &amp; UX:</span><span>Improved user engagement and reduced bounce rates through content optimization and UX-focused writing across product pages.</span></li>
+          <li><span class="exp-label">Brand Voice:</span><span>Strengthened brand voice consistency and contributed to improved on-site performance through structured content strategy and messaging enhancements.</span></li>
         </ul>
       </div>
     </div>
