@@ -54,19 +54,12 @@
     z-index: 50;
   }
 
-  .pages-nav-inner {
+  /* Scrollable row — overflow-x only, but we need dropdowns to escape it.
+     Solution: buttons row scrolls, dropdowns are siblings appended to .pages-nav */
+  .pages-nav-buttons {
     display: flex;
     gap: 4px;
     align-items: stretch;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .pages-nav-inner::-webkit-scrollbar { display: none; }
-
-  /* Top-level menu button */
-  .pages-menu {
-    position: relative;
   }
 
   .pages-menu-btn {
@@ -76,64 +69,44 @@
     padding: 18px 20px;
     background: none;
     border: none;
+    border-bottom: 2px solid transparent;
     font-family: var(--sans);
     font-size: 14px;
     font-weight: 500;
     color: var(--charcoal);
     cursor: pointer;
     white-space: nowrap;
-    border-bottom: 2px solid transparent;
     transition: color 0.2s, border-color 0.2s;
   }
-  .pages-menu-btn:hover,
-  .pages-menu.open .pages-menu-btn {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
+  .pages-menu-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .pages-menu-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-  .pages-menu-btn svg {
+  .pages-menu-btn svg.chevron {
     transition: transform 0.2s;
     flex-shrink: 0;
     color: var(--light);
   }
-  .pages-menu.open .pages-menu-btn svg {
+  .pages-menu-btn.active svg.chevron {
     transform: rotate(180deg);
     color: var(--accent);
   }
 
-  /* Top-level link (no dropdown) */
-  .pages-nav-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 18px 20px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--charcoal);
-    text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-  }
-  .pages-nav-link:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  /* Dropdown panel */
+  /* Dropdown — child of .pages-nav so it escapes the inner scroll */
   .pages-dropdown {
     position: absolute;
-    top: calc(100% + 1px);
-    left: 0;
+    top: 100%;
+    left: 5%;
     min-width: 260px;
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
     box-shadow: 0 8px 32px rgba(0,0,0,0.10);
     padding: 8px;
     display: none;
-    z-index: 200;
+    z-index: 300;
   }
-  .pages-menu.open .pages-dropdown { display: block; }
+  .pages-dropdown.visible { display: block; }
 
   .pages-dropdown a {
     display: flex;
@@ -145,6 +118,7 @@
     color: var(--dark);
     text-decoration: none;
     transition: background 0.15s, color 0.15s;
+    cursor: pointer;
   }
   .pages-dropdown a:hover {
     background: var(--accent-light);
@@ -153,63 +127,126 @@
   .pages-dropdown a svg { flex-shrink: 0; color: var(--light); }
   .pages-dropdown a:hover svg { color: var(--accent); }
 
-  /* Iframe area */
-  .page-viewer {
+  /* ── Content area ── */
+  .pages-content {
+    padding: 56px 5% 80px;
     background: var(--off-white);
-    padding: 40px 5% 60px;
   }
 
-  .page-viewer-label {
+  .content-label {
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--light);
     font-weight: 500;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
 
-  .page-viewer-title {
+  .content-heading {
     font-family: var(--serif);
-    font-size: clamp(22px, 3vw, 30px);
+    font-size: clamp(22px, 3vw, 32px);
     letter-spacing: -0.02em;
     color: var(--charcoal);
-    margin-bottom: 20px;
+    margin-bottom: 8px;
   }
-  .page-viewer-title em { font-style: italic; color: var(--accent); }
+  .content-heading em { font-style: italic; color: var(--accent); }
 
-  .iframe-wrap {
-    width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  .content-desc {
+    font-size: 15px;
+    color: var(--mid);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  /* Card grid */
+  .page-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .page-card {
     background: #fff;
     border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
   }
-  .iframe-wrap iframe {
-    width: 100%;
-    height: 80vh;
-    min-height: 560px;
-    border: none;
-    display: block;
+  .page-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+    border-color: var(--accent);
   }
 
-  .open-link {
-    display: inline-flex;
+  .page-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .page-card-icon svg { color: var(--accent); }
+
+  .page-card-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--light);
+    font-weight: 500;
+  }
+
+  .page-card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+
+  .page-card-arrow {
+    margin-top: auto;
+    display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 14px;
-    font-size: 13px;
-    color: var(--mid);
-    text-decoration: none;
-    transition: color 0.2s;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
   }
-  .open-link:hover { color: var(--accent); }
+
+  /* Overview card (full-width) */
+  .page-card.overview {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .page-card.overview .page-card-icon {
+    background: rgba(255,255,255,0.15);
+    width: 48px; height: 48px;
+  }
+  .page-card.overview .page-card-icon svg { color: #fff; }
+  .page-card.overview .page-card-label { color: rgba(255,255,255,0.65); }
+  .page-card.overview .page-card-title { color: #fff; font-size: 17px; }
+  .page-card.overview .page-card-arrow { color: rgba(255,255,255,0.8); margin-top: 0; }
+  .page-card.overview:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+  .page-card-overview-text { flex: 1; }
 
   @media (max-width: 600px) {
     .work-hero { padding: 48px 5% 40px; }
-    .pages-menu-btn, .pages-nav-link { padding: 14px 14px; font-size: 13px; }
-    .page-viewer { padding: 28px 4% 48px; }
-    .iframe-wrap iframe { height: 65vh; min-height: 400px; }
+    .pages-content { padding: 40px 5% 60px; }
+    .pages-menu-btn { padding: 14px 14px; font-size: 13px; }
+    .page-card.overview { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -248,84 +285,191 @@
     <h1 class="work-title"><em>Web Pages</em></h1>
   </div>
 
-  <!-- Sticky horizontal nav -->
-  <div class="pages-nav">
-    <div class="pages-nav-inner">
+  <!-- Sticky nav -->
+  <div class="pages-nav" id="pagesNav">
+    <div class="pages-nav-buttons">
+      <button class="pages-menu-btn" id="btn-offensive" onclick="toggleMenu('offensive')">
+        Offensive Security Services
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="pages-menu-btn" id="btn-advisory" onclick="toggleMenu('advisory')">
+        Advisory Cybersecurity Services
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
 
-      <!-- Offensive Security Services -->
-      <div class="pages-menu" id="menu-offensive">
-        <button class="pages-menu-btn" onclick="toggleMenu('menu-offensive')">
-          Offensive Security Services
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pages-dropdown">
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services', 'Offensive Security Services', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Overview
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/penetration-testing', 'Penetration Testing', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            Penetration Testing
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming', 'Red Teaming', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            Red Teaming
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming', 'Cloud Security Assessment', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-            Cloud Security Assessment
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/phishing-simulation', 'Phishing Simulation', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Phishing Simulation
-          </a>
-        </div>
-      </div>
+    <!-- Dropdowns are siblings of the button row — not inside the scroll wrapper -->
+    <div class="pages-dropdown" id="drop-offensive">
+      <a onclick="showSection('offensive'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        All Offensive Services
+      </a>
+      <a onclick="showSection('pentest'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Penetration Testing
+      </a>
+      <a onclick="showSection('redteam'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Red Teaming
+      </a>
+      <a onclick="showSection('cloud'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+        Cloud Security Assessment
+      </a>
+      <a onclick="showSection('phishing'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Phishing Simulation
+      </a>
+    </div>
 
-      <!-- Advisory Cybersecurity Services -->
-      <div class="pages-menu" id="menu-advisory">
-        <button class="pages-menu-btn" onclick="toggleMenu('menu-advisory')">
-          Advisory Cybersecurity Services
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="pages-dropdown">
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories', 'Advisory Cybersecurity Services', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Overview
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/retainer', 'Cybersecurity Advisory Retainer', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-            Advisory Retainer
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/cybersecurity-review', 'Cybersecurity Review', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            Cybersecurity Review
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/compliance-support', 'Compliance Support', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-            Compliance Support
-          </a>
-          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/incident-response-tabletop-exercises', 'Tabletop Exercise', this); return false;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
-            Tabletop Exercise
-          </a>
-        </div>
-      </div>
-
+    <div class="pages-dropdown" id="drop-advisory">
+      <a onclick="showSection('advisory'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        All Advisory Services
+      </a>
+      <a onclick="showSection('retainer'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Advisory Retainer
+      </a>
+      <a onclick="showSection('review'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Cybersecurity Review
+      </a>
+      <a onclick="showSection('compliance'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Compliance Support
+      </a>
+      <a onclick="showSection('tabletop'); closeMenus();">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        Tabletop Exercise
+      </a>
     </div>
   </div>
 
-  <!-- Page viewer -->
-  <div class="page-viewer">
-    <div class="page-viewer-label" id="viewer-label">Select a page above</div>
-    <h2 class="page-viewer-title" id="viewer-title">Choose a <em>page</em> to preview</h2>
-    <div class="iframe-wrap" id="iframe-wrap">
-      <iframe id="page-iframe" src="about:blank" title="Page preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+  <!-- Content sections -->
+  <div class="pages-content">
+
+    <!-- Default / landing -->
+    <div id="section-default">
+      <div class="content-label">Bitdefender · Web Pages</div>
+      <h2 class="content-heading">Browse <em>Pages</em></h2>
+      <p class="content-desc">Use the menus above to explore Bitdefender's cybersecurity service pages. Click any item to open the page directly.</p>
+      <div class="page-cards">
+        <a href="https://www.bitdefender.com/en-in/business/products/offensive-services" target="_blank" class="page-card overview">
+          <div class="page-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="page-card-overview-text">
+            <div class="page-card-label">Category</div>
+            <div class="page-card-title">Offensive Security Services</div>
+          </div>
+          <div class="page-card-arrow">
+            View all
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories" target="_blank" class="page-card overview">
+          <div class="page-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="page-card-overview-text">
+            <div class="page-card-label">Category</div>
+            <div class="page-card-title">Advisory Cybersecurity Services</div>
+          </div>
+          <div class="page-card-arrow">
+            View all
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+      </div>
     </div>
-    <a id="open-link" class="open-link" href="#" target="_blank">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-      Open in new tab
-    </a>
+
+    <!-- Offensive overview -->
+    <div id="section-offensive" style="display:none;">
+      <div class="content-label">Offensive Security Services</div>
+      <h2 class="content-heading">Offensive <em>Services</em></h2>
+      <p class="content-desc">Proactive security testing to identify vulnerabilities before attackers do.</p>
+      <div class="page-cards">
+        <a href="https://www.bitdefender.com/en-in/business/products/offensive-services" target="_blank" class="page-card overview">
+          <div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="page-card-overview-text"><div class="page-card-label">Overview</div><div class="page-card-title">All Offensive Security Services</div></div>
+          <div class="page-card-arrow">Open <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/products/offensive-services/penetration-testing" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Penetration Testing</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Red Teaming</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Cloud Security Assessment</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/products/offensive-services/phishing-simulation" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Phishing Simulation</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Individual offensive pages -->
+    <div id="section-pentest" style="display:none;"><div class="content-label">Offensive Security Services</div><h2 class="content-heading">Penetration <em>Testing</em></h2><p class="content-desc">Simulate real-world attacks to identify and remediate vulnerabilities across your infrastructure.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/products/offensive-services/penetration-testing" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Penetration Testing — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <div id="section-redteam" style="display:none;"><div class="content-label">Offensive Security Services</div><h2 class="content-heading">Red <em>Teaming</em></h2><p class="content-desc">Advanced adversarial simulations to test your defenses against sophisticated real-world attacks.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Red Teaming — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <div id="section-cloud" style="display:none;"><div class="content-label">Offensive Security Services</div><h2 class="content-heading">Cloud Security <em>Assessment</em></h2><p class="content-desc">Evaluate your cloud infrastructure's security posture and identify configuration risks.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Cloud Security Assessment — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <div id="section-phishing" style="display:none;"><div class="content-label">Offensive Security Services</div><h2 class="content-heading">Phishing <em>Simulation</em></h2><p class="content-desc">Test employee awareness and resilience against phishing attacks with realistic simulations.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/products/offensive-services/phishing-simulation" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Phishing Simulation — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <!-- Advisory overview -->
+    <div id="section-advisory" style="display:none;">
+      <div class="content-label">Advisory Cybersecurity Services</div>
+      <h2 class="content-heading">Advisory <em>Services</em></h2>
+      <p class="content-desc">Strategic guidance and hands-on expertise to build lasting cyber maturity.</p>
+      <div class="page-cards">
+        <a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories" target="_blank" class="page-card overview">
+          <div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="page-card-overview-text"><div class="page-card-label">Overview</div><div class="page-card-title">All Advisory Cybersecurity Services</div></div>
+          <div class="page-card-arrow">Open <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/retainer" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Cybersecurity Advisory Retainer</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/cybersecurity-review" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Cybersecurity Review</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/compliance-support" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Compliance Support</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/incident-response-tabletop-exercises" target="_blank" class="page-card">
+          <div class="page-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+          <div><div class="page-card-label">Service</div><div class="page-card-title">Tabletop Exercise</div></div>
+          <div class="page-card-arrow">Open page <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Individual advisory pages -->
+    <div id="section-retainer" style="display:none;"><div class="content-label">Advisory Cybersecurity Services</div><h2 class="content-heading">Advisory <em>Retainer</em></h2><p class="content-desc">On-demand access to Bitdefender's cybersecurity experts for continuous strategic guidance.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/retainer" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Cybersecurity Advisory Retainer — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <div id="section-review" style="display:none;"><div class="content-label">Advisory Cybersecurity Services</div><h2 class="content-heading">Cybersecurity <em>Review</em></h2><p class="content-desc">A structured assessment of your security posture with actionable recommendations.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/cybersecurity-review" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Cybersecurity Review — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <div id="section-compliance" style="display:none;"><div class="content-label">Advisory Cybersecurity Services</div><h2 class="content-heading">Compliance <em>Support</em></h2><p class="content-desc">Achieve and maintain regulatory compliance with expert guidance on frameworks and audits.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/compliance-support" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Compliance Support — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
+    <div id="section-tabletop" style="display:none;"><div class="content-label">Advisory Cybersecurity Services</div><h2 class="content-heading">Tabletop <em>Exercise</em></h2><p class="content-desc">Scenario-based simulations that test your team's incident response readiness.</p><div class="page-cards"><a href="https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/incident-response-tabletop-exercises" target="_blank" class="page-card overview"><div class="page-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div><div class="page-card-overview-text"><div class="page-card-label">Live Page</div><div class="page-card-title">Tabletop Exercise — Bitdefender</div></div><div class="page-card-arrow">Open in new tab <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></div></a></div></div>
+
   </div>
 </div>
 
@@ -341,43 +485,40 @@
 
 <script src="../main.js"></script>
 <script>
-  function toggleMenu(id) {
-    const all = document.querySelectorAll('.pages-menu');
-    all.forEach(m => {
-      if (m.id !== id) m.classList.remove('open');
+  const sections = [
+    'default','offensive','pentest','redteam','cloud','phishing',
+    'advisory','retainer','review','compliance','tabletop'
+  ];
+
+  function showSection(name) {
+    sections.forEach(s => {
+      document.getElementById('section-' + s).style.display = (s === name) ? 'block' : 'none';
     });
-    document.getElementById(id).classList.toggle('open');
+    document.querySelector('.pages-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // Close menus when clicking outside
+  function toggleMenu(which) {
+    const drop = document.getElementById('drop-' + which);
+    const btn  = document.getElementById('btn-' + which);
+    const other = which === 'offensive' ? 'advisory' : 'offensive';
+
+    // Close the other one
+    document.getElementById('drop-' + other).classList.remove('visible');
+    document.getElementById('btn-' + other).classList.remove('active');
+
+    const isOpen = drop.classList.toggle('visible');
+    btn.classList.toggle('active', isOpen);
+  }
+
+  function closeMenus() {
+    document.querySelectorAll('.pages-dropdown').forEach(d => d.classList.remove('visible'));
+    document.querySelectorAll('.pages-menu-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  // Close on outside click
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.pages-menu')) {
-      document.querySelectorAll('.pages-menu').forEach(m => m.classList.remove('open'));
-    }
+    if (!e.target.closest('.pages-nav')) closeMenus();
   });
-
-  function loadPage(url, title, linkEl) {
-    // Close dropdown
-    document.querySelectorAll('.pages-menu').forEach(m => m.classList.remove('open'));
-
-    // Update labels
-    document.getElementById('viewer-label').textContent = 'Live Preview';
-    const titleEl = document.getElementById('viewer-title');
-    // Split title into plain + italic last word
-    const words = title.split(' ');
-    const last = words.pop();
-    titleEl.innerHTML = `${words.join(' ')} <em>${last}</em>`;
-
-    // Load iframe
-    document.getElementById('page-iframe').src = url;
-
-    // Update open-in-new-tab link
-    const openLink = document.getElementById('open-link');
-    openLink.href = url;
-
-    // Scroll to viewer
-    document.querySelector('.page-viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 </script>
 </body>
 </html>
