@@ -43,54 +43,173 @@
     margin-bottom: 20px;
   }
   .work-title em { font-style: italic; color: var(--accent); }
-  .work-desc {
-    font-size: 18px;
-    color: var(--mid);
-    max-width: 640px;
-    line-height: 1.7;
-    font-weight: 300;
+
+  /* ── Pages nav ── */
+  .pages-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 50;
   }
-  .work-cover {
-    width: 100%;
-    max-height: 560px;
-    object-fit: cover;
-    display: block;
+
+  .pages-nav-inner {
+    display: flex;
+    gap: 4px;
+    align-items: stretch;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pages-nav-inner::-webkit-scrollbar { display: none; }
+
+  /* Top-level menu button */
+  .pages-menu {
+    position: relative;
+  }
+
+  .pages-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .pages-menu-btn:hover,
+  .pages-menu.open .pages-menu-btn {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .pages-menu-btn svg {
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    color: var(--light);
+  }
+  .pages-menu.open .pages-menu-btn svg {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  /* Top-level link (no dropdown) */
+  .pages-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 18px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .pages-nav-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Dropdown panel */
+  .pages-dropdown {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    min-width: 260px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    padding: 8px;
+    display: none;
+    z-index: 200;
+  }
+  .pages-menu.open .pages-dropdown { display: block; }
+
+  .pages-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: var(--dark);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .pages-dropdown a:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .pages-dropdown a svg { flex-shrink: 0; color: var(--light); }
+  .pages-dropdown a:hover svg { color: var(--accent); }
+
+  /* Iframe area */
+  .page-viewer {
     background: var(--off-white);
+    padding: 40px 5% 60px;
   }
-  .work-body {
-    padding: 72px 5%;
-    max-width: 860px;
+
+  .page-viewer-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+    font-weight: 500;
+    margin-bottom: 10px;
   }
-  .work-body h2 {
+
+  .page-viewer-title {
     font-family: var(--serif);
-    font-size: clamp(26px, 3vw, 38px);
+    font-size: clamp(22px, 3vw, 30px);
     letter-spacing: -0.02em;
     color: var(--charcoal);
     margin-bottom: 20px;
-    margin-top: 48px;
   }
-  .work-body h2:first-child { margin-top: 0; }
-  .work-body p {
-    font-size: 16px;
-    color: var(--dark);
-    line-height: 1.8;
-    margin-bottom: 20px;
+  .page-viewer-title em { font-style: italic; color: var(--accent); }
+
+  .iframe-wrap {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    background: #fff;
+    border: 1px solid var(--border);
   }
-  .work-tag {
+  .iframe-wrap iframe {
+    width: 100%;
+    height: 80vh;
+    min-height: 560px;
+    border: none;
+    display: block;
+  }
+
+  .open-link {
     display: inline-flex;
-    background: var(--accent-light);
-    color: var(--accent);
-    padding: 4px 12px;
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 500;
-    margin-right: 8px;
-    margin-bottom: 8px;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
   }
-  .work-tags { margin-bottom: 40px; }
+  .open-link:hover { color: var(--accent); }
+
   @media (max-width: 600px) {
     .work-hero { padding: 48px 5% 40px; }
-    .work-body { padding: 48px 5%; }
+    .pages-menu-btn, .pages-nav-link { padding: 14px 14px; font-size: 13px; }
+    .page-viewer { padding: 28px 4% 48px; }
+    .iframe-wrap iframe { height: 65vh; min-height: 400px; }
   }
 </style>
 </head>
@@ -129,7 +248,85 @@
     <h1 class="work-title"><em>Web Pages</em></h1>
   </div>
 
-  <img src="https://framerusercontent.com/images/1fn6PZVyxcC8vZFIJWTAwoeJEs.png?width=1200" alt="Web Pages" class="work-cover" loading="lazy">
+  <!-- Sticky horizontal nav -->
+  <div class="pages-nav">
+    <div class="pages-nav-inner">
+
+      <!-- Offensive Security Services -->
+      <div class="pages-menu" id="menu-offensive">
+        <button class="pages-menu-btn" onclick="toggleMenu('menu-offensive')">
+          Offensive Security Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pages-dropdown">
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services', 'Offensive Security Services', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Overview
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/penetration-testing', 'Penetration Testing', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Penetration Testing
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming', 'Red Teaming', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Red Teaming
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/red-teaming', 'Cloud Security Assessment', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+            Cloud Security Assessment
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/products/offensive-services/phishing-simulation', 'Phishing Simulation', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Phishing Simulation
+          </a>
+        </div>
+      </div>
+
+      <!-- Advisory Cybersecurity Services -->
+      <div class="pages-menu" id="menu-advisory">
+        <button class="pages-menu-btn" onclick="toggleMenu('menu-advisory')">
+          Advisory Cybersecurity Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="pages-dropdown">
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories', 'Advisory Cybersecurity Services', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Overview
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/retainer', 'Cybersecurity Advisory Retainer', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            Advisory Retainer
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/cybersecurity-review', 'Cybersecurity Review', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Cybersecurity Review
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/compliance-support', 'Compliance Support', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Compliance Support
+          </a>
+          <a href="#" onclick="loadPage('https://www.bitdefender.com/en-in/business/services/cybersecurity-advisories/incident-response-tabletop-exercises', 'Tabletop Exercise', this); return false;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+            Tabletop Exercise
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Page viewer -->
+  <div class="page-viewer">
+    <div class="page-viewer-label" id="viewer-label">Select a page above</div>
+    <h2 class="page-viewer-title" id="viewer-title">Choose a <em>page</em> to preview</h2>
+    <div class="iframe-wrap" id="iframe-wrap">
+      <iframe id="page-iframe" src="about:blank" title="Page preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </div>
+    <a id="open-link" class="open-link" href="#" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      Open in new tab
+    </a>
+  </div>
 </div>
 
 <footer>
@@ -143,5 +340,44 @@
 </footer>
 
 <script src="../main.js"></script>
+<script>
+  function toggleMenu(id) {
+    const all = document.querySelectorAll('.pages-menu');
+    all.forEach(m => {
+      if (m.id !== id) m.classList.remove('open');
+    });
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  // Close menus when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.pages-menu')) {
+      document.querySelectorAll('.pages-menu').forEach(m => m.classList.remove('open'));
+    }
+  });
+
+  function loadPage(url, title, linkEl) {
+    // Close dropdown
+    document.querySelectorAll('.pages-menu').forEach(m => m.classList.remove('open'));
+
+    // Update labels
+    document.getElementById('viewer-label').textContent = 'Live Preview';
+    const titleEl = document.getElementById('viewer-title');
+    // Split title into plain + italic last word
+    const words = title.split(' ');
+    const last = words.pop();
+    titleEl.innerHTML = `${words.join(' ')} <em>${last}</em>`;
+
+    // Load iframe
+    document.getElementById('page-iframe').src = url;
+
+    // Update open-in-new-tab link
+    const openLink = document.getElementById('open-link');
+    openLink.href = url;
+
+    // Scroll to viewer
+    document.querySelector('.page-viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
 </body>
 </html>
